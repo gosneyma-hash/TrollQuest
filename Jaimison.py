@@ -1,5 +1,5 @@
 from player import Player
-from gameTime import check_time, endgame
+from gameTime import check_time, endgame, completeAction
 
 def jaimison_room(player: Player) -> None:
     print("\n===================================================================\n")
@@ -23,6 +23,7 @@ def jaimison_room(player: Player) -> None:
     max_attempts = 3
 
     while attempts < max_attempts:
+        check_time()
         print("\nTroll Jamison")
         print("What is the value of the squareroot(lim[x->-4] (x^2 - 16)/ (x-4)).")
         print("\n Type 4 to ask Jaimison a question")
@@ -40,16 +41,19 @@ def jaimison_room(player: Player) -> None:
             if validanswer == 0:
                 print("\nTroll Jaimisons lips parse into a deep smile.")
                 print("Take your shoe")
-
+                
+                completAction()
+                
                 player.setShoe(True)
 
                 print("[Shoe has now been obtained]")
                 print("Troll Jaimison run off now!")
                 print("===================================================================\n")
+                
                 return 
 
             attempts += 1
-            if attempts < max_attempts & validanswer != 4:
+            if attempts < max_attempts and validanswer != 4:
                 print( f"Troll Jaimison: Incorrect. {max_attempts - attempts} attempts remaining.")
                 print("\nTroll Jaimison: Out of attempts.")
                 print("You see his figure start to morph into a tall lumpy troll")
