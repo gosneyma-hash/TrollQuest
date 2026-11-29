@@ -24,7 +24,7 @@ def main():
         print("[1] The Farmer School of Business")
         print("[2] A dark-looking alley")
         print("[3] The ground")
-        print("[4] A house")
+        print("[4] A fancy house")
         print("[5] Not a Casino")
         print("[6] Help")
         print("[7] Check Watch")
@@ -45,6 +45,7 @@ def main():
             if (player.hasExam()):
                 keepPlaying = False
         elif (answer == "5"):
+            print("\n===================================================================\n")
             if player.hasPants() and player.hasShoe():
                 print("\nNot a security guard: See you're finally dressed, but still this place ain't open till the weekend. Don't you have something better to do?")
             else:
@@ -52,6 +53,7 @@ def main():
                     "You try to enter a suspicious looking building labeled 'Not a Casino'.")
                 print(
                     "\nNot a security guard: You can't be trying to enter there looking like that.")
+            print("\n===================================================================\n")
         elif (answer == "6" or answer == "help"):
             help_command()
         elif (answer == "7"):
@@ -61,13 +63,12 @@ def main():
 
         if (keepPlaying):
             input("[Press enter to continue] ")
-            completeAction()
             check_time()
             print('')
         else:
             check_flashbacks(player)
-            print(
-                "\nYou've survived Uptown, recovered your pants, shoes, and secured the BUS 302 Take Home Exam!")
+            print("You've survived Uptown, recovered your pants, shoes, and secured the BUS 302 Take Home Exam!")
+            print("THE END")
             input("[Press enter to exit game]")
 
 
