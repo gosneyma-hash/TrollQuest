@@ -1,6 +1,6 @@
 import random
 from player import Player
-from gameTime import endgame, check_time, help_command, complete_Action
+from gameTime import endgame, check_time, help_command, completeAction
 
 PG_RIDDLES = [
     {
