@@ -1,4 +1,4 @@
-from gameTime import endgame, check_time
+from gameTime import endgame, check_time, completeAction
 
 def crawford(player) -> None:
     print("\n===================================================================\n")
@@ -33,6 +33,8 @@ def crawford(player) -> None:
     print("to put your understanding of Miami's Values to the test...")
     print("You only have 2 attempts.")
 
+    check_time()
+
     incorrect = True
     max_attempts = 2
     curr_attempts = 0
@@ -47,6 +49,7 @@ def crawford(player) -> None:
             print("\nPresident Crawford: Well done. You've successfully proven your knowledge of")
             print("Miami's Values!")
             print("President Crawford: For your hard work, here is your final item.")
+            completeAction()
             player.setExam(True)
             print("[Item Obtained] President Crawford hands you an exam!")
             print("You read the title at the top of it. 'BUS 302: Coloring")
