@@ -1,6 +1,6 @@
 import random
 from player import Player
-from gameTime import endgame, check_time, help_command
+from gameTime import endgame, check_time, help_command, complete_Action
 
 PG_RIDDLES = [
     {
@@ -46,7 +46,8 @@ def ferrenberg_room(player: Player) -> None:
           "have stollen your pants.")
     print("Dr. Ferrenberg: Now for me to help you, you must answer my riddle!")
     print("Dr. Ferrenberg: How do you make a plumber cry?")
-
+    check_time()
+    
     attempts = 0
     max_attempts = 3
     selected_riddle = random.choice(PG_RIDDLES)
@@ -62,12 +63,14 @@ def ferrenberg_room(player: Player) -> None:
         if "kill his family" in answer:
             print("\nDr. Ferrenberg slaps his knee and laughs out loud!")
             print("Dr. Ferrenberg: Correct! Now here is your reward.")
+            completeAction()
             player.setPants(True)
             print("\n[Item Obtained] Dr. Ferrenberg hands over your pants!")
             print("Dr. Ferrenberg whispers: 'If you're still looking for something, you should check the alley in Uptown.'\n")
             return
         else:
             attempts += 1
+            completeAction()
             remaining = max_attempts - attempts
             print(
                 f"\nDr. Ferrenberg groans: 'Wrong! That doesn't make any sense!' (Warning: You feel a cold shadow creeping up... {remaining} tries left)")
