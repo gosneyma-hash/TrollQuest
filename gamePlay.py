@@ -2,9 +2,10 @@ from player import Player
 from ferrenberg import ferrenberg_room
 from chekhovs import chekhovsFlag
 from intro import start_game
-from gameTime import check_time, help_command
+from gameTime import check_time, help_command, check_watch
 from Jaimison import jaimison_room
 from crawford import crawford
+from flashbacks import check_flashbacks
 
 
 player = Player()
@@ -26,15 +27,19 @@ def main():
         print("[4] A house")
         print("[5] Not a Casino")
         print("[6] Help")
+        print("[7] Check Watch")
         answer = input("Choice: ").strip().lower()
         check_time()
 
         if (answer == "1"):
             ferrenberg_room(player)
+            check_flashbacks(player)
         elif (answer == "2"):
             jaimison_room(player)
+            check_flashbacks(player)
         elif (answer == "3"):
             chekhovsFlag(player)
+            check_flashbacks(player)
         elif (answer == "4"):
             crawford(player)
             if (player.hasExam()):
@@ -49,13 +54,17 @@ def main():
                     "\nNot a security guard: You can't be trying to enter there looking like that.")
         elif (answer == "6" or answer == "help"):
             help_command()
+        elif (answer == "7"):
+            check_watch()
         else:
             print("\nInvalid choice.")
 
         if (keepPlaying):
             input("[Press enter to continue] ")
+            check_time()
             print('')
         else:
+            check_flashbacks(player)
             print(
                 "\nYou've survived Uptown, recovered your pants, shoes, and secured the BUS 302 Take Home Exam!")
             input("[Press enter to exit game]")

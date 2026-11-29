@@ -57,6 +57,25 @@ def help_command() -> None:
     print("For more guidance, view Miami University's Student Code of Conduct at:")
     print("https://miamioh.edu/policy-library/students/student-code-of-conduct/\n")
 
+
+def check_watch() -> None:
+    remaining = max(0, TOTAL_TIME - int(time.time() - start_time))
+    minutes = remaining // 60
+    seconds = remaining % 60
+
+    print("\n--- TIME CHECK ---")
+    print(
+        f"Time left: {minutes}m {seconds:02d}s before the Hat Man catches up.")
+
+    if remaining <= 425:
+        print(
+            "Your hands are shaking. You feel three pairs of eyes watching your every move.")
+    elif remaining <= 850:
+        print("The watch face blurs slightly. You shouldn't waste much more time.")
+    else:
+        print("You're still on the clock probably best not to loiter in Uptown.")
+    print("-------------------\n")
+
 # Kept just incase you still need it but if it's good to delete just go ahead!
 
 
