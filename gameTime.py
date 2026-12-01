@@ -1,6 +1,7 @@
 # time should be set to 1700 intially so that we can give the player a fair amount of actions
 import sys
 import time
+import gameState
 
 TOTAL_TIME = 1700
 start_time = time.time()
@@ -54,6 +55,7 @@ def endgame() -> None:
     print("THIS LINE WAS REDACTED BY MIAMI UNIVERSITIES CODE OF CONDUCT.\n")
     print("as you think it is the end they separate THIS LINE WAS REDACTED BY MIAMI UNIVERSITIES CODE OF CONDUCT.")
     print(".....THE END")
+    gameState.keepPlaying = False
     return
 
 
