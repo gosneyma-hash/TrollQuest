@@ -6,6 +6,7 @@ from gameTime import check_time, help_command, check_watch, completeAction
 from Jaimison import jaimison_room
 from crawford import crawford
 from flashbacks import check_flashbacks
+import sys
 
 keepPlayin = True
 
