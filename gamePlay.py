@@ -8,10 +8,10 @@ from crawford import crawford
 from flashbacks import check_flashbacks
 
 
-player = Player()
-
 
 def main():
+    reset_timer()
+    player = Player()
     start_game(player)
     check_time()
     input("[Press enter to continue] ")
@@ -69,8 +69,16 @@ def main():
             check_flashbacks(player)
             print("You've survived Uptown, recovered your pants, shoes, and secured the BUS 302 Take Home Exam!")
             print("THE END")
-            input("[Press enter to exit game]")
 
 
 if __name__ == "__main__":
-    main()
+    while True:
+
+        main()      # play one full game
+
+        answer = input(
+            "\nWould you like to play again? [Y/N] "
+        ).strip().upper()
+
+        if answer not in ["Y", "YES"]:
+            sys.exit()
