@@ -1,7 +1,7 @@
 # time should be set to 1700 intially so that we can give the player a fair amount of actions
 import sys
 import time
-import gameState
+from gamePlay import gameState
 
 TOTAL_TIME = 1700
 start_time = time.time()
