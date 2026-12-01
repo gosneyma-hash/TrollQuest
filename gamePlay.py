@@ -7,6 +7,7 @@ from Jaimison import jaimison_room
 from crawford import crawford
 from flashbacks import check_flashbacks
 import sys
+import reset_timer
 
 keepPlayin = True
 
