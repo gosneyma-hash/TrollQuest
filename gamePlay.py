@@ -11,6 +11,7 @@ import sys
 keepPlayin = True
 
 def main():
+    global keepPlaying
     reset_timer()
     player = Player()
     start_game(player)
@@ -19,7 +20,6 @@ def main():
     print('')
     print("Glancing at your watch, you decide to get moving.")
     print('')
-    keepPlaying = True
     while (keepPlaying):
         print("Where to?")
         print("[1] The Farmer School of Business")
