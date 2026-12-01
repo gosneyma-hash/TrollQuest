@@ -22,6 +22,12 @@ def check_time() -> None:
         first_seen = True
         firstSighting()
 
+def reset_timer():
+    global start_time, first_seen, second_seen
+
+    start_time = time.time()
+    first_seen = False
+    second_seen = False
 
 def firstSighting() -> None:
     print("\n--- Half Time (850s Left) ---")
@@ -48,10 +54,7 @@ def endgame() -> None:
     print("THIS LINE WAS REDACTED BY MIAMI UNIVERSITIES CODE OF CONDUCT.\n")
     print("as you think it is the end they separate THIS LINE WAS REDACTED BY MIAMI UNIVERSITIES CODE OF CONDUCT.")
     print(".....THE END")
-    print("======================================================================================================")
-    print("\n Would you like to play again? [Y/N]\n")    
-    answer = input().strip().upper()
-    return answer == "Y"
+    return
 
 
 def help_command() -> None:
