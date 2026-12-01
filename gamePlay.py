@@ -7,7 +7,7 @@ from Jaimison import jaimison_room
 from crawford import crawford
 from flashbacks import check_flashbacks
 
-
+keepPlayin = True
 
 def main():
     reset_timer()
