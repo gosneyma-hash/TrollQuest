@@ -48,7 +48,10 @@ def endgame() -> None:
     print("THIS LINE WAS REDACTED BY MIAMI UNIVERSITIES CODE OF CONDUCT.\n")
     print("as you think it is the end they separate THIS LINE WAS REDACTED BY MIAMI UNIVERSITIES CODE OF CONDUCT.")
     print(".....THE END")
-    sys.exit()
+    print("======================================================================================================")
+    print("\n Would you like to play again? [Y/N]\n")    
+    answer = input().strip().upper()
+    return answer == "Y"
 
 
 def help_command() -> None:
