@@ -2,30 +2,29 @@ from player import Player
 from ferrenberg import ferrenberg_room
 from chekhovs import chekhovsFlag
 from intro import start_game
-from gameTime import check_time, reset_timer, help_command, check_watch, completeAction
+from gameTime import check_time, help_command, check_watch
 from Jaimison import jaimison_room
 from crawford import crawford
 from flashbacks import check_flashbacks
-import sys
 
-keepPlayin = True
+
+player = Player()
+
 
 def main():
-    global keepPlaying
-    reset_timer()
-    player = Player()
     start_game(player)
     check_time()
     input("[Press enter to continue] ")
     print('')
     print("Glancing at your watch, you decide to get moving.")
     print('')
+    keepPlaying = True
     while (keepPlaying):
         print("Where to?")
         print("[1] The Farmer School of Business")
         print("[2] A dark-looking alley")
         print("[3] The ground")
-        print("[4] A fancy house")
+        print("[4] A house")
         print("[5] Not a Casino")
         print("[6] Help")
         print("[7] Check Watch")
@@ -46,7 +45,6 @@ def main():
             if (player.hasExam()):
                 keepPlaying = False
         elif (answer == "5"):
-            print("\n===================================================================\n")
             if player.hasPants() and player.hasShoe():
                 print("\nNot a security guard: See you're finally dressed, but still this place ain't open till the weekend. Don't you have something better to do?")
             else:
@@ -54,7 +52,6 @@ def main():
                     "You try to enter a suspicious looking building labeled 'Not a Casino'.")
                 print(
                     "\nNot a security guard: You can't be trying to enter there looking like that.")
-            print("\n===================================================================\n")
         elif (answer == "6" or answer == "help"):
             help_command()
         elif (answer == "7"):
@@ -68,18 +65,10 @@ def main():
             print('')
         else:
             check_flashbacks(player)
-            print("You've survived Uptown, recovered your pants, shoes, and secured the BUS 302 Take Home Exam!")
-            print("THE END")
+            print(
+                "\nYou've survived Uptown, recovered your pants, shoes, and secured the BUS 302 Take Home Exam!")
+            input("[Press enter to exit game]")
 
 
 if __name__ == "__main__":
-    while True:
-
-        main()      # play one full game
-
-        answer = input(
-            "\nWould you like to play again? [Y/N] "
-        ).strip().upper()
-
-        if answer not in ["Y", "YES"]:
-            sys.exit()
+    main()
