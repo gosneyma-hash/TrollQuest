@@ -2,7 +2,7 @@ from player import Player
 from ferrenberg import ferrenberg_room
 from chekhovs import chekhovsFlag
 from intro import start_game
-from gameTime import check_time, help_command, check_watch, completeAction
+from gameTime import check_time, reset_timer, help_command, check_watch, completeAction
 from Jaimison import jaimison_room
 from crawford import crawford
 from flashbacks import check_flashbacks
